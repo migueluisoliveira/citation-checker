@@ -1,0 +1,22 @@
+{
+  "name": "citation-checker",
+  "version": "0.1.0",
+  "description": "Finds every law and ruling an AI answer cites, and says which ones it was given, which exist, and which are made up. Portuguese law, plain code.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "citation-checker": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

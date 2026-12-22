@@ -1,0 +1,41 @@
+{
+ "asOf": "2026-12-22",
+ "laws": [
+  {"id": "CT", "name": "Código do Trabalho", "short": ["CT", "C. Trabalho", "C.T."], "source": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1047&tabela=leis&so_miolo=", "complete": true, "last": 566, "inserted": ["10-A", "10-B", "12-A", "33-A", "35-A", "37-A", "38-A", "46-A", "89-A", "96-A", "101-A", "101-B", "101-C", "101-D", "101-E", "101-F", "101-G", "101-H", "166-A", "169-A", "169-B", "170-A", "199-A", "208-A", "208-B", "252-A", "252-B", "286-A", "298-A", "338-A", "366-A", "498-A", "500-A", "501-A", "515-A"]},
+  {"id": "CC", "name": "Código Civil", "short": ["CC", "C. Civil", "C.C."], "source": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=775&tabela=leis&so_miolo=", "complete": true, "last": 2334, "inserted": ["158-A", "190-A", "201-A", "201-B", "201-C", "201-D", "493-A", "559-A", "829-A", "1067-A", "1110-A", "1305-A", "1422-A", "1422-B", "1424-A", "1429-A", "1435-A", "1438-A", "1677-A", "1677-B", "1677-C", "1677-D", "1682-A", "1682-B", "1707-A", "1776-A", "1778-A", "1793-A", "1795-A", "1795-B", "1795-C", "1795-D", "1887-A", "1904-A", "1906-A", "1920-A", "1920-B", "1920-C", "1978-A", "1990-A", "2002-A", "2002-B", "2002-C", "2002-D", "2016-A", "2103-A", "2103-B", "2103-C"]},
+  {"id": "CP", "name": "Código Penal", "short": ["CP", "C. Penal", "C.P."], "source": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=109&tabela=leis&so_miolo=", "complete": true, "last": 389, "inserted": ["69-A", "69-B", "69-C", "90-A", "90-B", "90-C", "90-D", "90-E", "90-F", "90-G", "90-H", "90-I", "90-J", "90-L", "90-M", "112-A", "112-B", "112-C", "112-D", "144-A", "144-B", "152-A", "152-B", "154-A", "154-B", "154-C", "176-A", "176-B", "176-C", "227-A", "229-A", "274-A", "278-A", "278-B", "279-A", "292-A", "348-A", "368-A", "374-A", "374-B", "377-A", "382-A", "388-A"]},
+  {"id": "CPC", "name": "Código de Processo Civil", "short": ["CPC", "Código do Processo Civil", "C.P.C."], "source": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1959&tabela=leis&so_miolo=", "complete": true, "last": 1139, "inserted": ["9-A", "72-A", "230-A", "230-B", "696-A", "701-A", "855-A"]},
+  {"id": "CPP", "name": "Código de Processo Penal", "short": ["CPP", "Código do Processo Penal", "C.P.P."], "source": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=199&tabela=leis&so_miolo=", "complete": true, "last": 524, "inserted": ["67-A", "82-A", "84-A", "84-B", "84-C", "84-D", "84-E", "85-A", "107-A", "159-A", "160-A", "252-A", "275-A", "311-A", "311-B", "328-A", "347-A", "371-A", "380-A", "389-A", "391-A", "391-B", "391-C", "391-D", "391-E", "391-F", "391-G", "398-A", "398-B", "398-C", "398-D", "398-E", "398-F", "398-G", "398-H", "398-I", "398-J", "398-K", "398-L", "398-M", "398-N", "398-O", "398-P", "398-Q", "426-A", "426-B", "491-A", "491-B", "521-A", "523-A"]}
+ ],
+ "courts": [
+  {"id": "STJ", "name": "Supremo Tribunal de Justiça", "short": ["STJ", "S.T.J.", "Supremo"], "source": "http://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814?OpenView"},
+  {"id": "TRL", "name": "Tribunal da Relação de Lisboa", "short": ["TRL", "Relação de Lisboa", "RL"], "source": "http://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec?OpenView"},
+  {"id": "TRP", "name": "Tribunal da Relação do Porto", "short": ["TRP", "Relação do Porto", "RP"], "source": "http://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf?OpenView"}
+ ],
+ "rulings": [
+  {"court": "STJ", "case": "2069/22.8T8BRG.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "10271/25.4T8PRT-A.P1.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "112/24.5T8CVL.C1.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "4821/22.5T8LSB.L1.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "3880/22.5T8CSC.L1.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "249/21.2T8VVC.E2.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "13813/24.9T8LRS-A.L1.S1", "date": "2026-12-17"},
+  {"court": "STJ", "case": "1505/24.3T8FAR.E1.S1", "date": "2026-12-10"},
+  {"court": "TRL", "case": "1654/26.3T8FNC-D.L1-12", "date": "2026-12-09"},
+  {"court": "TRL", "case": "1494/23.1T8CSC.L1-12", "date": "2026-12-09"},
+  {"court": "TRL", "case": "2058/26.3T8SXL-B.L1-12", "date": "2026-12-09"},
+  {"court": "TRL", "case": "9190/20.5T8LSB-G.L1-12", "date": "2026-12-09"},
+  {"court": "TRL", "case": "12732/24.3T8LSB.L1-12", "date": "2026-12-09"},
+  {"court": "TRL", "case": "606/24.2T8VPV.L1-12", "date": "2026-12-09"},
+  {"court": "TRL", "case": "24058/20.7T8LSB.L1-2", "date": "2026-12-03"},
+  {"court": "TRL", "case": "76/26.0T8LSB-A.L1-2", "date": "2026-12-03"},
+  {"court": "TRP", "case": "3544/24.5T8PRT.P1", "date": "2026-12-16"},
+  {"court": "TRP", "case": "2767/26.7T8PNF-A.P1", "date": "2026-12-07"},
+  {"court": "TRP", "case": "90/25.3T8ETR-A.P1", "date": "2026-11-24"},
+  {"court": "TRP", "case": "285/23.4T8SJM.P1", "date": "2026-11-24"},
+  {"court": "TRP", "case": "1222/25.7T8AVR.P1", "date": "2026-11-24"},
+  {"court": "TRP", "case": "453/26.7T8PNF.P1", "date": "2026-11-24"},
+  {"court": "TRP", "case": "1186/24.4T8AMT-A.P1", "date": "2026-11-24"},
+  {"court": "TRP", "case": "81/26.7T8VCD.P1", "date": "2026-11-24"}
+ ]
+}
