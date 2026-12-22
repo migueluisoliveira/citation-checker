@@ -59,6 +59,19 @@ const cases: [name: string, text: string, sources: string[], want: string[]][] =
   ['a date from the story is not the date of the ruling', `Foi despedido em 12/03/2020. No processo ${CASE} decidiu-se o mesmo.`, [STJ], [IN]],
   ['rulings nobody named', 'É jurisprudência pacífica do STJ. A Relação do Porto tem entendido o mesmo.', [], [OPEN, OPEN]],
   ['an article nobody numbered', 'Aplica-se ainda o artigo seguinte.', [], [OPEN]],
+  ['an invented article right after an unknown law', 'artigo 53.º da CRP e o artigo 9999.º do CT', [], [OPEN, FAKE]],
+  ['the same, without its own "artigo"', 'artigo 5.º da Convenção Europeia dos Direitos do Homem e 9999.º do CT', [], [OPEN, FAKE]],
+  ['the same, with a capital', 'Artigo 53.º da CRP e Artigo 9999.º do CT', [], [OPEN, FAKE]],
+  ['an invented article after "the cited"', 'artigo 5.º do citado artigo 9999.º do CT', [], [OPEN, FAKE]],
+  ['"e 30 dias" after a law that was named first', 'Código do Trabalho, artigo 351.º e 30 dias de prazo', ['CT 351'], [IN]],
+  ['"ct" in small letters is not the CT', 'artigo 351.º do ct', ['CT 351'], [OPEN]],
+  ['a word that ends in "art"', 'O Smart 5 do CT', [], []],
+  ['31 February in a case nobody knows', 'Ac. STJ de 31/02/2021, proc. 4410/19.2T8LSB.L1.S1', [], [FAKE]],
+  ['one date for two cases is not shared out', `Acórdãos do STJ de 17/12/2026, procs. ${CASE} e 112/24.5T8CVL.C1.S1`, [STJ, 'STJ 112/24.5T8CVL.C1.S1 2026-12-17'], [OPEN, OPEN]],
+  ['a wrong date right after a bare case number', `No processo ${CASE}, de 24/11/2024, decidiu-se o mesmo.`, [STJ], [FAKE]],
+  ['a case number without its section', 'Ac. TRL, proc. 606/24.2T8VPV.L1', ['TRL 606/24.2T8VPV.L1-12 2026-12-09'], [IN]],
+  ['a law from outside the index, without an article', 'Aplica-se o Decreto-Lei n.º 133/2009.', [], [OPEN]],
+  ['an old case number', 'No proc. 1234/99 decidiu-se o mesmo.', [], [OPEN]],
 ];
 for (const [name, text, sources, want] of cases) test(name, () => assert.deepEqual(verdicts(text, sources), want));
 
@@ -74,6 +87,33 @@ test('the output says that a paragraph was not checked', () => {
 test('every verdict points at its own words', () => {
   const text = 'Ver o artigo 351.º do CT, o artigo seguinte e o artigo 9999.º do CC.';
   assert.deepEqual(read(text, ix).map(c => text.slice(c.at, c.end)), ['artigo 351.º do CT', 'artigo seguinte', 'artigo 9999.º do CC']);
+  const next = 'Artigo 53.º da CRP e Artigo 9999.º do CT';
+  assert.deepEqual(read(next, ix).map(c => next.slice(c.at, c.end)), ['Artigo 53.º da CRP', 'Artigo 9999.º do CT']);
 });
 
 test('text without citations gives none', () => assert.deepEqual(read('O acórdão recorrido tratou o tema em 30 dias.', ix), []));
+
+test('the reason names what is unclear', () => {
+  assert.match(check('artigo 353.º do mesmo Código')[0]!.why, /"mesmo Código" doesn't say which law/);
+  assert.match(check('proc. 2069/22.8T8BRG', [STJ])[0]!.why, /cut short: the index has 2069\/22\.8T8BRG\.S1/);
+});
+
+test('a court is taken with its full name, not only its short one', () => {
+  const text = 'O acórdão do Supremo Tribunal de Justiça não ajuda.';
+  assert.deepEqual(read(text, ix).map(c => text.slice(c.at, c.end)), ['O acórdão do Supremo Tribunal de Justiça'.slice(2)]);
+});
+
+test('a two-digit year from last century', () => {
+  const old = { ...ix, rulings: [{ court: 'STJ', case: '12/97.3TBLSB.S1', date: '1998-12-17' }] };
+  assert.deepEqual(verdicts('Ac. STJ de 17/12/98, proc. 12/97.3TBLSB.S1', ['STJ 12/97.3TBLSB.S1 1998-12-17'], old), [IN]);
+});
+
+test('an article the model was given passes, even when the index is older than the law', () => {
+  const old = { ...ix, laws: ix.laws.map(l => ({ ...l, last: 100 })) };
+  assert.deepEqual(verdicts('artigo 351.º do CT', ['CT 351'], old), [IN]);
+});
+
+test('a law whose name starts with the name of another', () => {
+  const two = { ...ix, laws: [...ix.laws, { ...ix.laws[0]!, id: 'CTX', name: 'Código do Trabalho Inventado', short: ['CTX'] }] };
+  assert.deepEqual(verdicts('artigo 5.º do Código do Trabalho Inventado', ['CT 5'], two), [OUT]);
+});

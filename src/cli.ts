@@ -47,7 +47,7 @@ function main(): number {
     console.log(scoreReport(s));
     return misses(s).length || falseAlarms(s).length || wronglyAccused(s).length ? 2 : 0;
   }
-  const sources = loadSources(v.sources!, ix), text = readFileSync(file, 'utf8').replaceAll('\r\n', '\n').normalize('NFC');
+  const sources = loadSources(v.sources!, ix), text = readFileSync(file, 'utf8').normalize('NFC');
   const judged = read(text, ix).map(c => judge(c, sources, ix));
   console.log(v.json ? JSON.stringify(judged.map(j => ({ at: j.cite.at, text: text.slice(j.cite.at, j.cite.end), verdict: j.verdict, why: j.why })), null, 1) : report(judged, text));
   return judged.length && judged.every(j => j.verdict === 'in the sources') ? 0 : 2;

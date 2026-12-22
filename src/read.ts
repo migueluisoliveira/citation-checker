@@ -15,6 +15,8 @@ const LIST = /\s*(?:,\s*e|,|e|ou)\s+(?=\d)/uy;
 const OF = /\s*,?\s*(?:(?:todos|ambos)\s+)?(?:d[oa]s?\s+)?/uy;
 /** "Código Civil de 1867" and "CPC/1961" are other laws with the same name. */
 const OTHER_LAW = /\s*(?:de\s+\d{4}|\/\s*\d{2,4}|\(?(?:militar|revogado|anterior|antigo|espanhol|francês|italiano|alemão|brasileiro)(?!\p{L}))/iuy;
+/** Capitals and the small words between them, and no further: "da CRP e o artigo 5.º do CT" holds a second citation. */
+const UNKNOWN_LAW = /^(?:(?:Decreto-Lei|Lei|DL|Portaria)\s+n\.?\s*º\s*[\d-]+[A-Z-]*\/\d{2,4}|\p{Lu}[\p{L}-]*(?:\.\p{Lu})*(?:\s+(?:(?:e\s+)?d[aoe]s?\s+|e\s+)?(?!A(?:rts?|rtigos?|cs?|córdãos?)(?!\p{L}))\p{Lu}[\p{L}-]*)*)/u;
 const POINTS_BACK = /^(?:mesm|referid|citad|dit|aludid|mencionad|present|respetiv|ess|est|aquel)/iu;
 const ABBREVIATION = /(?:^|[^\p{L}])(?:acs?|arts?|procs?|n|als?|cfr|cf|dr|dra|sr|sra|ss|segs?|pp?|cit|rel|cons|\p{Lu})$/iu;
 
@@ -42,7 +44,6 @@ function readArticles(text: string, ix: Index): Cite[] {
   const lawHere = () => { for (const l of laws) if (eat(new RegExp(l.src + END, l.flags + 'y'))) return l.id; };
 
   for (const trigger of text.matchAll(ARTICLE)) {
-    if (trigger.index < p) continue;
     let start = trigger.index;
     p = start + trigger[0].length;
     for (let more = true; more;) {
@@ -71,7 +72,7 @@ function readArticles(text: string, ix: Index): Cite[] {
       if (law && eat(OTHER_LAW)) { why = `"${text.slice(nameAt, p)}" is another law than the ${law} in the index`; law = undefined; }
       else if (!law) {
         const before = laws.find(l => new RegExp(`${START}${l.src}\\s*[,:(]*\\s*$`, l.flags).test(text.slice(0, start)));
-        const said = /^(?:(?:Decreto-Lei|Lei|DL|Portaria)\s+n\.?\s*º\s*[\d-]+[A-Z-]*\/\d{2,4}|[^,.;:()\n]{1,60})/u.exec(text.slice(nameAt))?.[0]?.trim() ?? '';
+        const said = (UNKNOWN_LAW.exec(text.slice(nameAt)) ?? /^\p{L}+(?:\s+\p{L}+)?/u.exec(text.slice(nameAt)))?.[0] ?? '';
         if (before) { law = before.id; p = last.end; }
         else if (nameAt > last.end && POINTS_BACK.test(said)) { const w = said.split(/\s+/).slice(0, 2).join(' '); why = `"${w}" doesn't say which law`; p = nameAt + text.slice(nameAt).indexOf(w) + w.length; }
         else if (nameAt > last.end && /^\p{Lu}/u.test(said)) { why = `"${said}" isn't in the index`; p = nameAt + said.length; }
