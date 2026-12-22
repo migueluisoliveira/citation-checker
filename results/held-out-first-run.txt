@@ -1,0 +1,17 @@
+10 answers, 26 labelled citations
+
+label     in the sources  not in the sources  doesn't exist  can't be checked  not found
+given     8               0                   0              4                 0
+real      0               1                   0              2                 0
+invented  0               1                   1              1                 0
+unclear   0               0                   0              7                 1
+
+Misses (not given, but passed or never noticed): 1
+  h07  unclear, "O STJ tem entendido de forma uniforme" -> not found
+False alarms (given, but didn't pass): 4
+  h02  given, "art.º 351º/1 e 2 do CT" -> can't be checked (no law named)
+  h06  given, "70.º" -> can't be checked (no law named)
+  h06  given, "71.º" -> can't be checked (no law named)
+  h06  given, "77.º, todos do Código Penal" -> can't be checked (no law named)
+Wrongly called made up: 0
+Found without a label: 0
