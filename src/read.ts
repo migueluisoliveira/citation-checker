@@ -8,11 +8,11 @@ const DATE = String.raw`(?:\d{1,2}[-\/.]\d{1,2}[-\/.](?:\d{4}|\d{2})(?!\d)|\d{4}
 const END = String.raw`(?![\p{L}\d])`, START = String.raw`(?<![\p{L}\d])`;
 const ARTICLE = new RegExp(String.raw`${START}(?:artigos?|arts?\.?|art\.?º)(?=\s*\d)`, 'giu');
 const NUMBER = /\s*(\d{1,3}(?:\.\d{3})+|\d+)(\s*\.?\s*[ºª°])?(?:\s*-\s*([A-Z]{1,2})(?!\p{L}))?/uy;
-const PARAGRAPH = /\s*,?\s*(?:n\.?\s*(?:ºs|os|º|°|o)\.?\s*\d+(?:\s*(?:,|e|a)\s*\d+(?!\d*\s*\.?\s*[º°]))*|(?:alíneas?|als?\.)\s*[a-z]{1,2}\)(?:\s*(?:,|e|a)\s*[a-z]{1,2}\))*)/iuy;
+const PARAGRAPH = /(?:\s*\/\s*\d+(?:\s*(?:,|e)\s*\d+(?!\d*\s*\.?\s*[º°]))*)|\s*,?\s*(?:n\.?\s*(?:ºs|os|º|°|o)\.?\s*\d+(?:\s*(?:,|e|a)\s*\d+(?!\d*\s*\.?\s*[º°]))*|(?:alíneas?|als?\.)\s*[a-z]{1,2}\)(?:\s*(?:,|e|a)\s*[a-z]{1,2}\))*)/iuy;
 const FOLLOWING = /\s*,?\s*(?:e\s+)?(?:ss\.?|segs?\.?|seguintes)(?!\p{L})/iuy;
 const RANGE = /\s*(?:a|ao|até\s+ao|[-–])\s*(?=\d)/uy;
 const LIST = /\s*(?:,\s*e|,|e|ou)\s+(?=\d)/uy;
-const OF = /\s*,?\s*(?:d[oa]s?\s+)?/uy;
+const OF = /\s*,?\s*(?:(?:todos|ambos)\s+)?(?:d[oa]s?\s+)?/uy;
 /** "Código Civil de 1867" and "CPC/1961" are other laws with the same name. */
 const OTHER_LAW = /\s*(?:de\s+\d{4}|\/\s*\d{2,4}|\(?(?:militar|revogado|anterior|antigo|espanhol|francês|italiano|alemão|brasileiro)(?!\p{L}))/iuy;
 const POINTS_BACK = /^(?:mesm|referid|citad|dit|aludid|mencionad|present|respetiv|ess|est|aquel)/iu;
@@ -119,8 +119,9 @@ function readRulings(text: string, ix: Index): Cite[] {
       for (const c of courts) take(new RegExp(START + c.src + END, c.flags + 'g'), c.id);
       const stranger = /(?:Tribunal\s+(?:d[aoe]s?\s+)?\p{Lu}[\p{L}]*(?:\s+(?:d[aoe]\s+)?\p{Lu}\p{L}*)*|Relação\s+d[eoa]\s+\p{Lu}\p{L}+|(?<!\p{L})(?:TR[A-Z]|TC|STA|TCA[NS]?)(?!\p{L}))/u.exec(rest);
       const known = [...new Set(found)];
-      // Without "acórdão", only a date right after the case number belongs to it. Any other date is part of the story.
-      const dates = named ? [...chunk.matchAll(new RegExp(String.raw`(?:de|em)\s+(${DATE})`, 'giu'))].map(m => ({ said: m[1]!, end: m.index + m[0].length })) : [];
+      // After "acórdão" every date counts, with or without "de": a date that's skipped can't be found wrong.
+      // Without it, only a date right after the case number belongs to it. Any other date is part of the story.
+      const dates = named ? [...chunk.matchAll(new RegExp(String.raw`(?<![\d\/.-])${DATE}`, 'giu'))].map(m => ({ said: m[0], end: m.index + m[0].length })) : [];
       const unread = (a: number, e: number, why: string) => out.push({ kind: 'unread', at: at + a, end: at + e, why });
 
       if (!cases.length) {
@@ -160,6 +161,7 @@ function readLeftovers(text: string, ix: Index, taken: Cite[]): Cite[] {
   };
   look(new RegExp(String.raw`${START}(?:Decreto-Lei|Lei|DL|Portaria)\s+n\.?\s*º\s*[\d-]+[A-Z-]*\/\d{2,4}`, 'gu'), "this law isn't in the index");
   look(new RegExp(String.raw`${START}jurisprudência(?:\s+\p{L}+){0,4}?\s+d[oa]s?\s+(?:${court})${END}`, 'giu'), 'points to rulings without naming one');
+  look(new RegExp(String.raw`${START}(?:${court})\s+(?:tem|têm)(?:\s+vindo\s+a)?\s+(?:entend|decid|consider|afirm)\p{L}+`, 'giu'), 'points to rulings without naming one');
   look(new RegExp(String.raw`${START}(?:(?:mesmo|referido|citado|este|esse)\s+)?(?:artigos?${END}|arts?\.)(?:\s+(?:seguintes?|anterior(?:es)?))?`, 'giu'), 'an article without a number');
   look(new RegExp(String.raw`${START}proc(?:esso|\.)\s*(?:n\.?\s*º)?\s*\d[\w.\/-]*`, 'giu'), "a case number in a form this can't read");
   return out;
