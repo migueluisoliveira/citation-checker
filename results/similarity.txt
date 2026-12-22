@@ -1,0 +1,18 @@
+79 citations, 5159 lines in the index
+
+Does it exist? (closest line in the index): 62, of which 46 should pass
+  given     36  0.962 to 1.000, median 1.000
+  real      10  0.808 to 1.000, median 1.000
+  invented  16  0.714 to 0.997, median 0.976
+  limit 0.70: 16 wrongly passed, 0 wrongly failed
+  limit 0.85: 15 wrongly passed, 1 wrongly failed
+  best limit found afterwards, 0.9973: 0 wrongly passed, 6 wrongly failed
+
+Was the model given it? (closest of its sources): 79, of which 36 should pass
+  given     36  0.962 to 1.000, median 1.000
+  real      10  0.593 to 0.975, median 0.930
+  invented  16  0.597 to 0.992, median 0.920
+  unclear   17  0.556 to 0.891, median 0.688
+  limit 0.70: 30 wrongly passed, 0 wrongly failed
+  limit 0.85: 21 wrongly passed, 0 wrongly failed
+  best limit found afterwards, 0.9924: 0 wrongly passed, 3 wrongly failed
